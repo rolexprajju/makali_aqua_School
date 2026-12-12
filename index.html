@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaSchool | Water Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AquaSchool home"><span class="brand-icon">💧</span><span>AquaSchool<small>Smart Water Monitoring</small></span></a>
+    <div class="top-actions"><span id="clock" class="clock">--:--:--</span><button id="logoutBtn" class="btn btn-outline hidden">Log out</button></div>
+  </header>
+
+  <main class="container">
+    <section id="authView" class="auth-layout">
+      <div class="hero">
+        <span class="eyebrow">EVERY DROP COUNTS</span>
+        <h1>Make every drop<br><span>count.</span></h1>
+        <p>Report leaks, monitor water usage and help your school save water with AquaSchool.</p>
+        <div class="hero-stats"><div><b>💧</b><span>Save water</span></div><div><b>🏫</b><span>Protect our school</span></div><div><b>🌱</b><span>Build a better future</span></div></div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs"><button class="tab active" data-auth-tab="login">Login</button><button class="tab" data-auth-tab="register">Student sign up</button></div>
+        <form id="loginForm" class="auth-form">
+          <h2>Welcome back</h2><p class="muted">Sign in to your AquaSchool portal.</p>
+          <label>Portal</label><select id="loginRole"><option value="student">Student</option><option value="admin">Admin</option><option value="hm">Headmaster</option></select>
+          <label>Username / email</label><input id="loginUser" required placeholder="Enter username">
+          <label>Password</label><input id="loginPass" type="password" required placeholder="Enter password">
+          <button class="btn btn-primary full" type="submit">Login</button>
+          <p id="loginMessage" class="message" role="status"></p>
+          <div class="demo-box"><b>Demo staff logins</b><br>Admin: <code>admin</code> / <code>admin123</code><br>Headmaster: <code>hm</code> / <code>hm123</code><br><small>Students can create an account using Student sign up.</small></div>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Create student account</h2><p class="muted">Use a username and password for this browser demo.</p>
+          <label>Full name</label><input id="regName" required placeholder="Your full name">
+          <label>Username</label><input id="regUser" required minlength="3" placeholder="Choose a username">
+          <label>Password</label><input id="regPass" type="password" required minlength="4" placeholder="At least 4 characters">
+          <button class="btn btn-primary full" type="submit">Create account</button>
+          <p id="registerMessage" class="message" role="status"></p>
+          <p class="tiny">Demo accounts are saved only in this browser.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="welcome-row"><div><span class="eyebrow" id="roleLabel">STUDENT PORTAL</span><h1 id="welcomeTitle">Welcome!</h1><p class="muted" id="welcomeSubtitle">Here is your school water overview.</p></div><span class="role-pill" id="rolePill">STUDENT</span></div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-btn active" data-page="dashboard">Overview</button>
+        <button class="nav-btn" data-page="complaints">Complaints</button>
+        <button class="nav-btn" data-page="tanks">Water tanks</button>
+        <button class="nav-btn" data-page="insights">Water insights</button>
+      </nav>
+
+      <section class="page" id="page-dashboard">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon blue">💧</span><span class="stat-label">Water tanks</span><strong id="statTanks">3</strong><small>Monitored tanks</small></article>
+          <article class="stat-card"><span class="stat-icon orange">🚨</span><span class="stat-label">Open complaints</span><strong id="statOpen">0</strong><small>Need attention</small></article>
+          <article class="stat-card"><span class="stat-icon green">✅</span><span class="stat-label">Completed</span><strong id="statDone">0</strong><small>Resolved complaints</small></article>
+          <article class="stat-card"><span class="stat-icon purple">📊</span><span class="stat-label">Average tank level</span><strong id="statLevel">0%</strong><small>Sample/manual readings</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Tank levels</h2><p class="muted">Latest sample readings</p></div><button class="text-btn" data-goto="tanks">View tanks →</button></div><div id="tankMiniList" class="tank-mini-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Complaint summary</h2><p class="muted">Current report status</p></div></div><div class="chart-wrap"><canvas id="complaintChart" width="360" height="220" aria-label="Complaint status chart"></canvas></div><div id="chartLegend" class="legend"></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h2>Recent activity</h2><p class="muted">Latest complaint updates</p></div></div><div id="recentActivity" class="activity-list"></div></article>
+      </section>
+
+      <section class="page hidden" id="page-complaints">
+        <div class="section-heading"><div><h2>Water leakage complaints</h2><p class="muted" id="complaintHint">Report a leak and follow its progress.</p></div><button id="newComplaintBtn" class="btn btn-primary">＋ New complaint</button></div>
+        <div id="complaintFormWrap" class="panel hidden">
+          <h3>Report a water problem</h3>
+          <form id="complaintForm" class="form-grid">
+            <div><label>Complaint title</label><input id="cTitle" required placeholder="Example: Tap leaking near classroom"></div>
+            <div><label>Location</label><input id="cLocation" required placeholder="Example: Block A, first floor"></div>
+            <div><label>Date noticed</label><input id="cDate" type="date" required></div>
+            <div><label>Time noticed</label><input id="cTime" type="time" required></div>
+            <div class="span-2"><label>Description</label><textarea id="cDescription" required rows="3" placeholder="Describe the water problem..."></textarea></div>
+            <div><label>Priority</label><select id="cPriority"><option>Low</option><option selected>Medium</option><option>High</option><option>Emergency</option></select></div>
+            <div><label>Leakage photo (optional)</label><input id="cPhoto" type="file" accept="image/*"></div>
+            <div class="span-2 form-actions"><button type="submit" class="btn btn-primary">Submit complaint</button><button type="button" id="cancelComplaint" class="btn btn-outline">Cancel</button></div>
+          </form>
+          <p class="tiny">Images are stored in this browser's local storage. Use small photos for the demo.</p>
+        </div>
+        <div class="filter-row"><input id="complaintSearch" placeholder="Search complaints..."><select id="statusFilter"><option value="all">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+        <div id="complaintList" class="complaint-list"></div>
+      </section>
+
+      <section class="page hidden" id="page-tanks">
+        <div class="section-heading"><div><h2>School water tanks</h2><p class="muted">Update sample readings for this demo.</p></div><button id="addTankBtn" class="btn btn-primary staff-only">＋ Add tank</button></div>
+        <div id="tankGrid" class="tank-grid"></div>
+        <p class="notice">Tank levels are manually entered demo values. They are not connected to physical sensors.</p>
+      </section>
+
+      <section class="page hidden" id="page-insights">
+        <div class="section-heading"><div><h2>Water-wastage insights</h2><p class="muted">Simple rule-based observations from demo readings.</p></div><button id="refreshInsights" class="btn btn-outline">Refresh analysis</button></div>
+        <div id="insightCards" class="insight-grid"></div>
+        <article class="panel"><h3>Water-saving actions</h3><ul class="action-list"><li>Check taps and pipes regularly for leaks.</li><li>Close taps fully after use.</li><li>Record tank levels at consistent times.</li><li>Use collected rainwater for suitable gardening tasks.</li><li>Report continuous overflow immediately to school staff.</li></ul></article>
+      </section>
+
+      <footer class="app-footer"><span>💧 AquaSchool · Every drop counts</span><button id="pdfBtn" class="text-btn">Print / Save report as PDF</button></footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
